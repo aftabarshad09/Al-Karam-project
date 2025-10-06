@@ -9,7 +9,8 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { signin, googleSignIn } = useAuth();
+  // ✅ Corrected function names from AuthContext
+  const { login, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -27,7 +28,7 @@ function Login() {
 
     try {
       setLoading(true);
-      await signin(formData.email, formData.password); // ✅ Firebase login
+      await login(formData.email, formData.password); // ✅ use 'login' not 'signin'
       navigate("/");
     } catch (err) {
       setError(err.message);
@@ -40,7 +41,7 @@ function Login() {
     setError("");
     try {
       setLoading(true);
-      await googleSignIn(); // ✅ Firebase Google login
+      await signInWithGoogle(); // ✅ use 'signInWithGoogle' not 'googleSignIn'
       navigate("/");
     } catch (err) {
       setError(err.message);

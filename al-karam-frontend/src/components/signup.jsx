@@ -16,7 +16,8 @@ function SignUp() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  const { signup } = useAuth(); // ✅ useAuth context
+  // ✅ include Google Sign-In from context
+  const { signup, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   // ✅ Validation logic
@@ -75,10 +76,12 @@ function SignUp() {
     }
   };
 
+  // ✅ Google SignUp now connected with AuthContext
   const handleGoogleSignUp = async () => {
     try {
       setLoading(true);
-      // 🔑 Firebase Google signup logic will be added here
+      await signInWithGoogle();
+      alert("Signed in successfully with Google!");
       navigate("/");
     } catch (err) {
       setErrors({ general: err.message });
