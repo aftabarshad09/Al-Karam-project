@@ -2,47 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./style/auth.css";
 import logo from ".././asserts/Alkaram_logo.jpg";
-import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-
-function SignUp() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const { signup } = useAuth();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await signup(email, password);
-      alert("User registered successfully!");
-    } catch (error) {
-      alert(error.message);
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <input 
-        type="email" 
-        value={email} 
-        onChange={(e) => setEmail(e.target.value)} 
-        placeholder="Email" 
-        required 
-      />
-      <input 
-        type="password" 
-        value={password} 
-        onChange={(e) => setPassword(e.target.value)} 
-        placeholder="Password" 
-        required 
-      />
-      <button type="submit">Sign Up</button>
-    </form>
-  );
-}
-
-export default SignUp;
-
 
 function SignUp() {
   const [formData, setFormData] = useState({
@@ -56,6 +16,7 @@ function SignUp() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
+  const { signup } = useAuth(); // ✅ useAuth context
   const navigate = useNavigate();
 
   // ✅ Validation logic
@@ -66,22 +27,18 @@ function SignUp() {
       newErrors.fullName = "Full name is required.";
     }
 
-    // Pakistani phone validation
     if (!/^(\+92)[0-9]{10}$/.test(formData.phone)) {
       newErrors.phone = "Phone must be in format +92XXXXXXXXXX (Pakistan).";
     }
 
-    // Email validation
     if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    // Password validation
     if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters.";
     }
 
-    // Confirm password validation
     if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match.";
     }
@@ -108,9 +65,8 @@ function SignUp() {
 
     try {
       setLoading(true);
-
-      // 🔑 Firebase signup logic will be added later
-
+      await signup(formData.email, formData.password); // ✅ Firebase signup
+      alert("Account created successfully!");
       navigate("/login");
     } catch (err) {
       setErrors({ general: err.message });
@@ -122,9 +78,7 @@ function SignUp() {
   const handleGoogleSignUp = async () => {
     try {
       setLoading(true);
-
-      // 🔑 Firebase Google SignUp logic will be added here
-
+      // 🔑 Firebase Google signup logic will be added here
       navigate("/");
     } catch (err) {
       setErrors({ general: err.message });

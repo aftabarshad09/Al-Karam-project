@@ -1,6 +1,5 @@
-import React from 'react'
+
 import Advertise from '../../components/advertise'
-import Login from '../login'
 import ProductList from './ProductList'
 import BackToTop from './top'
 import FAQ from './FAQs'

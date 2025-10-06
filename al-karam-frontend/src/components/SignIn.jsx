@@ -2,64 +2,14 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./style/auth.css";
 import logo from ".././asserts/Alkaram_logo.jpg";
-import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
-
-function SignIn() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const { signin, googleSignIn } = useAuth();
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await signin(email, password);
-      alert("Login successful!");
-    } catch (error) {
-      alert(error.message);
-    }
-  };
-
-  const handleGoogle = async () => {
-    try {
-      await googleSignIn();
-      alert("Google Login successful!");
-    } catch (error) {
-      alert(error.message);
-    }
-  };
-
-  return (
-    <>
-      <form onSubmit={handleSubmit}>
-        <input 
-          type="email" 
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
-          placeholder="Email" 
-          required 
-        />
-        <input 
-          type="password" 
-          value={password} 
-          onChange={(e) => setPassword(e.target.value)} 
-          placeholder="Password" 
-          required 
-        />
-        <button type="submit">Sign In</button>
-      </form>
-      <button onClick={handleGoogle}>Sign In with Google</button>
-    </>
-  );
-}
-
-export default SignIn;
 
 function Login() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const { signin, googleSignIn } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -77,9 +27,7 @@ function Login() {
 
     try {
       setLoading(true);
-
-      // 🔑 Firebase Email/Password login logic will be added here later
-
+      await signin(formData.email, formData.password); // ✅ Firebase login
       navigate("/");
     } catch (err) {
       setError(err.message);
@@ -92,9 +40,7 @@ function Login() {
     setError("");
     try {
       setLoading(true);
-
-      // 🔑 Firebase Google login logic will be added here later
-
+      await googleSignIn(); // ✅ Firebase Google login
       navigate("/");
     } catch (err) {
       setError(err.message);
@@ -108,7 +54,9 @@ function Login() {
       <div className="auth-box">
         <img src={logo} alt="Alkaram Logo" className="auth-logo" />
         <h2 className="auth-title">Welcome Back</h2>
-        <p className="auth-subtitle">Login to continue shopping with Al-Karam</p>
+        <p className="auth-subtitle">
+          Login to continue shopping with Al-Karam
+        </p>
 
         {error && <p className="error-text">{error}</p>}
 
@@ -145,7 +93,6 @@ function Login() {
           <i className="fab fa-google google-icon"></i>
           Continue with Google
         </button>
-
 
         <p className="auth-text">
           Forgot password?{" "}
