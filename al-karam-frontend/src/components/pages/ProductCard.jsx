@@ -36,46 +36,47 @@ const ProductCard = ({ product, onAddToCart, onAddToWishlist }) => {
     : 0;
 
   return (
-    <div className="product-card" onClick={handleProductClick}>
-      <div className="product-image-container">
+    <div className="pc-card-container" onClick={handleProductClick}>
+      <div className="pc-image-wrapper">
         <img 
           src={product.image} 
           alt={product.name}
-          className="product-image"
+          className="pc-main-image"
           onError={(e) => {
             e.target.src = `https://via.placeholder.com/300x300/667eea/ffffff?text=${product.name}`;
           }}
         />
         {discount > 0 && (
-          <span className="discount-badge">-{discount}%</span>
+          <span className="pc-discount-tag">-{discount}%</span>
         )}
         <button 
-          className={`wishlist-btn ${isWishlisted ? 'wishlisted' : ''}`}
+          className={`pc-wishlist-button ${isWishlisted ? 'pc-wishlist-active' : ''}`}
           onClick={handleWishlistClick}
         >
           <i className={`fas ${isWishlisted ? 'fa-heart' : 'fa-heart'}`}></i>
         </button>
       </div>
 
-      <div className="product-info">
-        <h6 className="product-brand">{product.brand}</h6>
-        <h5 className="product-name">{product.name}</h5>
+      <div className="pc-content-area">
+        <h6 className="pc-brand-text">{product.brand}</h6>
+        <h5 className="pc-product-title">{product.name}</h5>
         
-        <div className="product-pricing">
-          {product.specialPrice ? (
-            <>
-              <h4 className="special-price">PKR {product.specialPrice.toLocaleString()}</h4>
-              <h6 className="original-price">PKR {product.price.toLocaleString()}</h6>
-            </>
+        <div className="pc-price-section">
+         <div>
+           {product.specialPrice ? (
+            <div className="pc-price-with-discount">
+              <h4 className="pc-sale-price">PKR {product.specialPrice.toLocaleString()}</h4>
+              <h6 className="pc-original-price">PKR {product.price.toLocaleString()}</h6>
+            </div>
           ) : (
-            <h4 className="price">PKR {product.price.toLocaleString()}</h4>
+            <h4 className="pc-regular-price">PKR {product.price.toLocaleString()}</h4>
           )}
+         </div>
+          <button className="pc-cart-button" onClick={handleAddToCart}>
+            <i className="fas fa-plus"></i>
+            <i className="fas fa-shopping-cart"></i>
+          </button>
         </div>
-
-        <button className="add-to-cart-btn" onClick={handleAddToCart}>
-          <i className="fas fa-shopping-cart"></i>
-          Add to Cart
-        </button>
       </div>
     </div>
   );

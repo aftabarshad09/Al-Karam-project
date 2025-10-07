@@ -14,9 +14,9 @@ body {
 
 /* Upper Header Styles */
 .upper-header {
-  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  background: linear-gradient(135deg, #01814c 0%, #01814c 100%);
   color: white;
-  padding: 0.5rem 0;
+  padding: 0.1rem 0;
   box-shadow: 0 2px 15px rgba(0,0,0,0.1);
   position: relative;
 }
@@ -37,7 +37,6 @@ body {
   align-items: center;
   text-decoration: none;
   color: inherit;
-  gap: 0.8rem;
   transition: transform 0.2s ease;
 }
 
@@ -46,22 +45,20 @@ body {
 }
 
 .logo-placeholder img {
-  width: 45px;
-  height: 45px;
-  background: linear-gradient(45deg, #e74c3c, #c0392b);
-  border-radius: 8px;
+  width: 80px;
+  height: 75px;
+ margin: 0;
+  
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
 .store-name h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 0.9;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
 }
 
@@ -75,23 +72,25 @@ body {
 .location-section {
   display: flex;
   align-items: center;
+  color: black;
   cursor: pointer;
   padding: 0.6rem 1rem;
   border-radius: 6px;
   transition: all 0.3s ease;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgb(255, 255, 255);
+  border: 1px solid rgba(255,255,255,0.3);
   flex-shrink: 0;
 }
 
 .location-section:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.25);
   transform: translateY(-1px);
 }
 
 .location-section i {
   margin-right: 0.5rem;
   font-size: 1.1rem;
+  color: black;
 }
 
 .location-section span {
@@ -119,8 +118,8 @@ body {
 }
 
 .search-container:focus-within {
-  border-color: #3498db;
-  box-shadow: 0 4px 20px rgba(52, 152, 219, 0.3);
+  border-color: #09b665;
+  box-shadow: 0 4px 20px rgba(9, 182, 101, 0.3);
 }
 
 .search-input {
@@ -138,7 +137,7 @@ body {
 }
 
 .search-button {
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  background: linear-gradient(135deg, #09b665, #07a055);
   border: none;
   color: white;
   padding: 0;
@@ -156,13 +155,14 @@ body {
 }
 
 .search-button:hover {
-  background: linear-gradient(135deg, #c0392b, #a93226);
+  background: linear-gradient(135deg, #07a055, #068c4a);
   transform: scale(1.05);
 }
 
 .search-button i {
   font-size: 1rem;
   margin: 0;
+  color: black;
 }
 
 /* User Actions */
@@ -170,6 +170,7 @@ body {
   display: flex;
   gap: 0.8rem;
   align-items: center;
+   color: rgb(0, 0, 0);
   flex-shrink: 0;
 }
 
@@ -178,24 +179,26 @@ body {
   align-items: center;
   cursor: pointer;
   padding: 0.6rem 0.8rem;
+ 
   border-radius: 8px;
   transition: all 0.3s ease;
   position: relative;
   gap: 0.5rem;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgb(255, 255, 255);
+  border: 1px solid rgba(255,255,255,0.2);
   text-decoration: none;
   color: inherit;
 }
 
 .action-item:hover {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.2);
   transform: translateY(-1px);
 }
 
 .action-item i {
   font-size: 1.2rem;
   opacity: 0.9;
+  color:rgb(0, 0, 0);
 }
 
 .action-item span {
@@ -221,8 +224,8 @@ body {
 }
 
 .mobile-menu-btn {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
   color: white;
   font-size: 1.3rem;
   cursor: pointer;
@@ -232,14 +235,14 @@ body {
 }
 
 .mobile-menu-btn:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.25);
   transform: scale(1.05);
 }
 
 /* Lower Header Styles */
 .lower-header {
-  background: linear-gradient(135deg, #ecf0f1 0%, #dfe6e9 100%);
-  border-bottom: 2px solid #bdc3c7;
+  background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+  border-bottom: 2px solid #55555552;
   padding: 0.6rem 0;
   box-shadow: 0 2px 10px rgba(0,0,0,0.08);
   position: relative;
@@ -259,7 +262,7 @@ body {
 .menu-button {
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: linear-gradient(135deg, #09b665, #07a055);
   color: white;
   border: none;
   padding: 0.8rem 1.5rem;
@@ -268,13 +271,13 @@ body {
   transition: all 0.3s ease;
   font-weight: 600;
   gap: 0.6rem;
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  box-shadow: 0 2px 8px rgba(9, 182, 101, 0.3);
 }
 
 .menu-button:hover {
-  background: linear-gradient(135deg, #2980b9, #2573a7);
+  background: linear-gradient(135deg, #07a055, #068c4a);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+  box-shadow: 0 4px 12px rgba(9, 182, 101, 0.4);
 }
 
 .menu-button i {
@@ -309,10 +312,10 @@ body {
 }
 
 .nav-link:hover {
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: linear-gradient(135deg, #09b665, #07a055);
   color: white;
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  box-shadow: 0 2px 8px rgba(9, 182, 101, 0.3);
 }
 
 /* Navigation Subcategories */
@@ -326,7 +329,7 @@ body {
   box-shadow: 0 10px 30px rgba(0,0,0,0.15);
   z-index: 1000;
   padding: 0.8rem 0;
-  border: 1px solid #e0e0e0;
+  border: 2px solid #09b665;
 }
 
 .nav-subcategory-link {
@@ -341,9 +344,9 @@ body {
 }
 
 .nav-subcategory-link:hover {
-  background: #f8f9fa;
-  color: #3498db;
-  border-left-color: #3498db;
+  background: #f8fff8;
+  color: #09b665;
+  border-left-color: #09b665;
   padding-left: 1.8rem;
 }
 
@@ -366,6 +369,7 @@ body {
   height: 100%;
   overflow-y: auto;
   box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+  border-right: 3px solid #09b665;
 }
 
 .sidebar-header {
@@ -373,7 +377,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  background: linear-gradient(135deg, #2c3e50, #34495e);
+  background: linear-gradient(135deg, #09b665, #07a055);
   color: white;
   position: sticky;
   top: 0;
@@ -386,7 +390,7 @@ body {
 }
 
 .close-button {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.15);
   border: none;
   color: white;
   font-size: 1.3rem;
@@ -402,14 +406,14 @@ body {
 }
 
 .close-button:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.25);
 }
 
 /* Mobile Navigation Links */
 .mobile-nav-links {
   padding: 1rem;
-  border-bottom: 1px solid #ecf0f1;
-  background: #f8f9fa;
+  border-bottom: 1px solid #e8f5e8;
+  background: #f8fff8;
 }
 
 .mobile-nav-link {
@@ -426,7 +430,7 @@ body {
 }
 
 .mobile-nav-link:hover {
-  background: #3498db;
+  background: #09b665;
   color: white;
   transform: translateX(5px);
 }
@@ -452,20 +456,20 @@ body {
 }
 
 .category-item:hover {
-  background: #f8f9fa;
+  background: #f8fff8;
   padding-left: 2rem;
 }
 
 .category-item.active {
-  background: #e3f2fd;
-  border-left: 4px solid #3498db;
+  background: #e8f5e8;
+  border-left: 4px solid #09b665;
 }
 
 .category-item i:first-child {
   margin-right: 1rem;
   width: 20px;
   text-align: center;
-  color: #3498db;
+  color: #09b665;
   font-size: 1.1rem;
 }
 
@@ -474,6 +478,7 @@ body {
   font-size: 0.8rem;
   opacity: 0.7;
   transition: transform 0.3s ease;
+  color: #09b665;
 }
 
 .category-item.active i:last-child {
@@ -496,7 +501,7 @@ body {
 }
 
 .mobile-subcategories .subcategory-item:hover {
-  color: #3498db;
+  color: #09b665;
   padding-left: 1rem;
 }
 
@@ -507,14 +512,14 @@ body {
 /* Subcategories Panel */
 .subcategories-panel {
   width: 300px;
-  background: #f8f9fa;
+  background: #f8fff8;
   height: 100%;
-  border-left: 1px solid #dee2e6;
+  border-left: 2px solid #09b665;
 }
 
 .subcategories-header {
   padding: 1.5rem;
-  background: linear-gradient(135deg, #34495e, #2c3e50);
+  background: linear-gradient(135deg, #09b665, #07a055);
   color: white;
   position: sticky;
   top: 0;
@@ -539,8 +544,8 @@ body {
 }
 
 .subcategory-item:hover {
-  background: #e9ecef;
-  color: #3498db;
+  background: #e8f5e8;
+  color: #09b665;
   padding-left: 2rem;
 }
 
@@ -619,7 +624,7 @@ body {
     display: none;
   }
   
-  .logo-placeholder {
+  .logo-placeholder img {
     width: 38px;
     height: 38px;
     font-size: 1.1rem;

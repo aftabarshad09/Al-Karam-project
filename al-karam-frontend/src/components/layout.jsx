@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link,Outlet, useNavigate, useLocation } from 'react-router-dom';
 import './layout.css';
 import Footer from './pages/Footer';
-import logo from '../asserts/Alkaram_logo.jpg'
+import logo from '../asserts/logo-white.png'
 
 const Layout = () => {
   const [showSidebar, setShowSidebar] = useState(false);

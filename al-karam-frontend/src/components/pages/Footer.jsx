@@ -22,7 +22,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="footer-description">
-              Your one-stop destination for all daily needs. We provide quality products 
+              Your one-stop destination for all daily needs. We provide quality products
               at affordable prices with excellent customer service.
             </p>
             <div className="social-links">
@@ -90,11 +90,17 @@ const Footer = () => {
               </div>
               <div className="contact-item">
                 <i className="fas fa-phone"></i>
-                <span>+1 (555) 123-4567</span>
+                <span> <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+                  +92 300 1234567
+                </a></span>
               </div>
               <div className="contact-item">
                 <i className="fas fa-envelope"></i>
-                <span>info@alkaramstore.com</span>
+                <span><a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@eyedeology.com"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  support@Al-Karam.com
+                </a></span>
               </div>
               <div className="contact-item">
                 <i className="fas fa-clock"></i>
@@ -112,9 +118,9 @@ const Footer = () => {
               <p>Get the latest updates on new products and upcoming sales</p>
             </div>
             <div className="newsletter-form">
-              <input 
-                type="email" 
-                placeholder="Enter your email address" 
+              <input
+                type="email"
+                placeholder="Enter your email address"
                 className="newsletter-input"
               />
               <button className="newsletter-btn">

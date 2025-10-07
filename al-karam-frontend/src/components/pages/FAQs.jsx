@@ -70,11 +70,11 @@ const FAQ = () => {
         <div className="faq-content">
           <div className="faq-list">
             {faqData.map((faq, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className={`faq-item ${activeIndex === index ? 'active' : ''}`}
               >
-                <div 
+                <div
                   className="faq-question"
                   onClick={() => toggleFAQ(index)}
                 >
@@ -100,14 +100,20 @@ const FAQ = () => {
                   <i className="fas fa-phone"></i>
                   <div>
                     <span>Call Us</span>
-                    <strong>+1 (555) 123-4567</strong>
+                    <strong> <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+                                        +92 300 1234567
+                                    </a></strong>
                   </div>
                 </div>
                 <div className="contact-method">
                   <i className="fas fa-envelope"></i>
                   <div>
                     <span>Email Us</span>
-                    <strong>support@alkaramstore.com</strong>
+                    <strong><a href="https://mail.google.com/mail/?view=cm&fs=1&to=support@eyedeology.com"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      support@Al-Karam.com
+                    </a></strong>
                   </div>
                 </div>
                 <div className="contact-method">

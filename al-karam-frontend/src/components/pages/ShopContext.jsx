@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
+import '../style/toast.css';
+
 
 // Create Context
 const ShopContext = createContext();

@@ -2,7 +2,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from "react-router-dom"; // Add Outlet if you want to use it in App.js for non-Layout routes
 
-import SignUp from "./components/SignUp";
+import SignUp from "./components/signup";
 import Login from "./components/SignIn";
 import ForgotPassword from "./components/forget-password";
 import Home from "./components/pages/home";
@@ -30,10 +30,10 @@ function App() {
           </Route>
 
           {/* Public routes without layout */}
-          <Route path="/signup" element={<SignUp />} />
+          {/* <Route path="/signup" element={<SignUp />} />
           <Route path="/account" element={<Login />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          {/* Redirect to /account (login) for unhandled paths */}<Route path="*" element={<Navigate to="/account" replace />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} /> */}
+          {/* Redirect to /account (login) for unhandled paths */}<Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
     </ShopProvider>
