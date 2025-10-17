@@ -1,0 +1,199 @@
+/* src/style/newCard.css */
+.new-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  border: 1px solid #f0f0f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s ease;
+}
+
+.new-card:hover {
+  border-color: #09b665;
+}
+
+/* Image Section */
+.new-card-image {
+  position: relative;
+  padding-top: 75%;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.new-card-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Wishlist Button */
+.new-wishlist-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.new-wishlist-btn:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.new-wishlist-btn i {
+  color: #ccc;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.new-wishlist-active i {
+  color: #e74c3c;
+}
+
+.new-wishlist-btn:hover i {
+  color: #e74c3c;
+}
+
+/* Discount Badge */
+.new-discount-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #e74c3c;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Content Section */
+.new-card-content {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.new-card-brand {
+  color: #666;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.new-card-name {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.2rem;
+}
+
+/* Price Section */
+.new-card-price {
+  margin-top: auto;
+}
+
+.new-price-discount {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.new-special-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #09b665;
+}
+
+.new-original-price {
+  font-size: 0.8rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.new-regular-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* Cart Button */
+.new-cart-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  background: #09b665;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.new-cart-btn:hover {
+  background: #07a055;
+  transform: scale(1.1);
+}
+
+.new-cart-btn:active {
+  transform: scale(1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .new-card-content {
+    padding: 0.8rem;
+    gap: 0.4rem;
+  }
+  
+  .new-card-name {
+    font-size: 0.8rem;
+    min-height: 2rem;
+  }
+  
+  .new-special-price {
+    font-size: 0.9rem;
+  }
+  
+  .new-regular-price {
+    font-size: 0.9rem;
+  }
+  
+  .new-cart-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.7rem;
+  }
+}

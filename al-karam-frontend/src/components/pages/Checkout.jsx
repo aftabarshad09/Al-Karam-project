@@ -1,8 +1,8 @@
 // src/components/pages/Checkout.jsx
 import React, { useState } from 'react';
-import { useShop } from '../../context/ShopContext';
+import { useShop } from '../pages/ShopContext';
 import { useNavigate } from 'react-router-dom';
-import '../../style/checkout.css'; 
+import '../style/checkout.css'; 
 
 const Checkout = () => {
     const { cart, subtotal, tax, shipping, total, clearCart, showToast } = useShop();

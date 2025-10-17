@@ -12,43 +12,43 @@ import image5 from '../../asserts/scroll/image5.png'
 const CategoryScroll = () => {
     const navigate = useNavigate();
 
-    // Category data with imported images
+    // Category data with imported images - updated routes to use query parameters
     const categories = [
         {
             id: 1,
             name: "Cleaning & Household",
             image: image,
-            route: "/category/cleaning-household"
+            category: "Cleaning & Households" // Match your product category names
         },
         {
             id: 2,
             name: "Small Electric Appliances",
             image: image1,
-            route: "/category/small-electric-appliances"
+            category: "Electronic Appliances" // Match your product category names
         },
         {
             id: 3,
             name: "Stationary",
             image: image2,
-            route: "/category/stationary"
+            category: "Stationary" // Match your product category names
         },
         {
             id: 4,
             name: "Crockary",
             image: image3,
-            route: "/category/crockary"
+            category: "Crockery" // Match your product category names
         },
         {
             id: 5,
             name: "Personal Beauty Care",
             image: image4,
-            route: "/category/personal-beauty-care"
+            category: "Beauty & Personal Care" // Match your product category names
         },
         {
             id: 6,
             name: "Toys",
             image: image5,
-            route: "/category/toys"
+            category: "Toys" // Match your product category names
         }
     ];
 
@@ -62,8 +62,9 @@ const CategoryScroll = () => {
         container.scrollBy({ left: 300, behavior: 'smooth' });
     };
 
-    const handleCategoryClick = (route) => {
-        navigate(route);
+    const handleCategoryClick = (category) => {
+        // Navigate to products page with category filter
+        navigate(`/products?category=${encodeURIComponent(category.toLowerCase())}`);
     };
 
     return (
@@ -83,13 +84,16 @@ const CategoryScroll = () => {
                         <div 
                             key={category.id}
                             className="category-card"
-                            onClick={() => handleCategoryClick(category.route)}
+                            onClick={() => handleCategoryClick(category.category)}
                         >
                             <div className="category-image">
                                 <img 
                                     src={category.image} 
                                     alt={category.name}
                                 />
+                            </div>
+                            <div className="category-name">
+                                {category.name}
                             </div>
                         </div>
                     ))}

@@ -1,4 +1,4 @@
-import React from 'react'
+
 import Advertise from '../../components/advertise'
 import ProductList from './ProductList'
 import BackToTop from './top'
